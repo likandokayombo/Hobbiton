@@ -91,7 +91,7 @@ const VehicleDetails: React.FC<VehicleDetailsProps> = ({
               : 'bg-blue-600 hover:bg-blue-700'
           }`}
         >
-          {isLoading ? 'Fetching Vehicle Data...' : 'Get Vehicle Details'}
+          {isLoading ? 'Fetching Final Details...' : 'Get Details'}
         </button>
       </form>
       

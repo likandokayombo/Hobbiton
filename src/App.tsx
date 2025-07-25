@@ -16,6 +16,8 @@ export type VehicleData = {
 };
 
 export type DriverData = {
+  firstName: string;
+  lastName: string;
   age: number;
   licenseYears: number;
   accidents: number;
@@ -58,6 +60,8 @@ const App = () => {
   const [apiError, setApiError] = useState('');
 
   const [driver, setDriver] = useState<DriverData>({
+    firstName: '',
+    lastName: '',
     age: 30,
     licenseYears: 5,
     accidents: 0,
@@ -253,7 +257,7 @@ const App = () => {
           fetchVehicleData={fetchVehicleData}
         />
         
-        {/* Quote Summary - Moved to correct position */}
+        {/* Quote Summary */}
         {vehicle && (
           <section className="bg-white rounded-lg shadow-md p-6">
             <h2 className="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Insurance Quote</h2>
@@ -302,18 +306,30 @@ const App = () => {
             {/* Driver Information */}
             <div className="mb-6">
               <h3 className="text-lg font-semibold text-gray-800 mb-3">Driver Information</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-gray-50 rounded-lg">
-                <div className="flex flex-col">
-                  <span className="text-gray-600">Age</span>
-                  <span className="font-medium text-lg">{driver.age}</span>
+              <div className="space-y-4 p-4 bg-gray-50 rounded-lg">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <div className="text-gray-600">First Name</div>
+                    <div className="font-medium">{driver.firstName || '-'}</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-600">Last Name</div>
+                    <div className="font-medium">{driver.lastName || '-'}</div>
+                  </div>
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-gray-600">Years with License</span>
-                  <span className="font-medium text-lg">{driver.licenseYears}</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-gray-600">Accidents (last 3 years)</span>
-                  <span className="font-medium text-lg">{driver.accidents}</span>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <div className="text-gray-600">Age</div>
+                    <div className="font-medium">{driver.age}</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-600">Years with License</div>
+                    <div className="font-medium">{driver.licenseYears}</div>
+                  </div>
+                  <div>
+                    <div className="text-gray-600">Accidents (last 3 years)</div>
+                    <div className="font-medium">{driver.accidents}</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -403,5 +419,3 @@ const App = () => {
 };
 
 export default App;
-
-
