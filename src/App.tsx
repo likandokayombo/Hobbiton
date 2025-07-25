@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react'; 
 import axios from 'axios';
 import MainLayout from './layout/MainLayout';
 import VehicleDetails from './components/VehicleDetails';
@@ -98,6 +98,13 @@ const App = () => {
     },
   ]);
 
+  // Fixed: Added useEffect to validate API key on mount
+  useEffect(() => {
+    if (!apiKey) {
+      setApiError('API key is missing. Please check your environment configuration.');
+    }
+  }, [apiKey]);
+
   // Calculate quote with detailed breakdown
   const quoteDetails: QuoteDetails = useMemo(() => {
     if (!vehicle) {
@@ -150,16 +157,15 @@ const App = () => {
       return;
     }
 
+    // Validate API key before making request
+    if (!apiKey) {
+      setApiError('API configuration error. Please contact support.');
+      return;
+    }
+
     setIsLoading(true);
     setApiError('');
     setVehicle(null);
-
-    // Validate API configuration
-    if (!apiKey) {
-      setApiError('API configuration error. Please contact support.');
-      setIsLoading(false);
-      return;
-    }
 
     try {
       // Make API request
